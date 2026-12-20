@@ -30,3 +30,14 @@ function updateFooter() {
 }
 
 updateFooter();
+
+////////// View Switching
+function showView() {
+    const name = location.hash.slice(1) || "home";
+    document.querySelectorAll(".view").forEach((view) => {
+        view.hidden = view.id !== name;
+    });
+}
+
+window.addEventListener("hashchange", showView);
+showView();

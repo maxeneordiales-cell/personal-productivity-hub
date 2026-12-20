@@ -12,20 +12,46 @@
     </header>
     <nav>
         <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Notes</a></li>
-            <li><a href="#">Reminders</a></li>
-            <li><a href="#">Tasks</a></li>
-            <li><a href="#">Calendar</a></li>
-            <li><a href="#">Fitness</a></li>
-            <li><a href="#">Reviewer</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#notes">Notes</a></li>
+            <li><a href="#reminders">Reminders</a></li>
+            <li><a href="#tasks">Tasks</a></li>
+            <li><a href="#calendar">Calendar</a></li>
+            <li><a href="#fitness">Fitness</a></li>
+            <li><a href="#reviewer">Reviewer</a></li>
         </ul>
     </nav>
     <main>
-        <h2>Hello, Maxene!</h2>
-        <p>Welcome to your hub</p>
+        <section id="home" class="view">
+            <h2>Hello, Maxene!</h2>
+            <p>Welcome to your hub</p>
+        </section>
+
+        <section id="notes" class="view" hidden>
+            <!-- Screen 1: list -->
+            <div id="notes-list-screen">
+                <div class="screen-header">
+                    <h2>Notes</h2>
+                    <button type="button" id="note-new">New</button>
+                </div>
+                <input type="search" id="note-search" placeholder="Search">
+                <ul id="notes-list"></ul>
+                <p id="notes-empty" hidden>No notes yet</p>
+            </div>
+
+            <!-- Screen 2: editor -->
+            <div id="note-editor-screen" hidden>
+                <div class="screen-header">
+                    <button type="button" id="note-back">‹ Notes</button>
+                    <button type="button" id="note-delete">Delete</button>
+                </div>
+                <textarea id="note-text" placeholder="Start typing..."></textarea>
+            </div>
+        </section>
     </main>
     <footer id="footer-message"></footer>
     <script src="js/app.js"></script>
+    <script src="js/notes.js"></script>
+</body>
 </body>
 </html>
