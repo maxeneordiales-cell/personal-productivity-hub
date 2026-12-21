@@ -15,7 +15,6 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#notes">Notes</a></li>
             <li><a href="#reminders">Reminders</a></li>
-            <li><a href="#tasks">Tasks</a></li>
             <li><a href="#calendar">Calendar</a></li>
             <li><a href="#fitness">Fitness</a></li>
             <li><a href="#reviewer">Reviewer</a></li>
@@ -25,6 +24,14 @@
         <section id="home" class="view">
             <h2>Hello, Maxene!</h2>
             <p>Welcome to your hub</p>
+
+            <div class="home-card">
+                <div class="screen-header">
+                    <h3>This Week</h3>
+                    <button type="button" id="home-open-week">Weekly Board ›</button>
+                </div>
+                <div id="home-week"></div>
+            </div>
         </section>
 
         <section id="notes" class="view" hidden>
@@ -48,10 +55,180 @@
                 <textarea id="note-text" placeholder="Start typing..."></textarea>
             </div>
         </section>
+
+        <section id="reminders" class="view" hidden>
+            <!-- Screen 1: overview -->
+            <div id="rem-overview">
+                <h2>Reminders</h2>
+                <div id="rem-smart-lists"></div>
+                <button type="button" id="rem-open-week">Weekly Board ›</button>
+                <h3 class="rem-heading">My Lists</h3>
+                <ul id="rem-my-lists"></ul>
+                <button type="button" id="rem-add-list">+ Add List</button>
+            </div>
+
+            <!-- Screen 2: one list -->
+            <div id="rem-list-screen" hidden>
+                <div class="screen-header">
+                    <button type="button" id="rem-back">‹ Lists</button>
+                    <button type="button" id="rem-delete-list" hidden>Delete List</button>
+                </div>
+                <h2 id="rem-list-title"></h2>
+                <ul id="reminders-list"></ul>
+                <form id="rem-add-form">
+                    <span class="reminder-check add-circle"></span>
+                    <input type="text" id="rem-new-title" placeholder="New Reminder">
+                </form>
+            </div>
+
+            <!-- Screen 3: details -->
+            <div id="rem-detail-screen" hidden>
+                <div class="screen-header">
+                    <h3>Details</h3>
+                    <button type="button" id="rem-detail-done">Done</button>
+                </div>
+                <div class="rem-card">
+                    <input type="text" id="rem-d-title" placeholder="Title">
+                    <textarea id="rem-d-notes" placeholder="Notes" rows="3"></textarea>
+                </div>
+                <div class="rem-card">
+                    <label>Date <input type="date" id="rem-d-date"></label>
+                    <label>Time <input type="time" id="rem-d-time"></label>
+                    <label>Flagged <input type="checkbox" id="rem-d-flag"></label>
+                    <label>Priority
+                        <select id="rem-d-priority">
+                            <option value="none">None</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </label>
+                    <label>List <select id="rem-d-list"></select></label>
+                </div>
+                <div class="rem-card">
+                    <ul id="rem-d-subtasks"></ul>
+                    <form id="rem-d-sub-form">
+                        <input type="text" id="rem-d-sub-title" placeholder="Add Subtask">
+                    </form>
+                </div>
+                <button type="button" id="rem-d-delete">Delete Reminder</button>
+            </div>
+
+            <!-- Screen 4: weekly board -->
+            <div id="rem-week-screen" hidden>
+                <div class="screen-header">
+                    <button type="button" id="week-back">‹ Lists</button>
+                    <div class="cal-nav">
+                        <button type="button" id="week-prev" aria-label="Previous week">‹</button>
+                        <button type="button" id="week-this">This Week</button>
+                        <button type="button" id="week-next" aria-label="Next week">›</button>
+                    </div>
+                </div>
+                <h2 id="week-title"></h2>
+                <div id="week-board"></div>
+            </div>
+        </section>
+
+        <section id="calendar" class="view" hidden>
+            <!-- Screen 1: month + day list -->
+            <div id="cal-main">
+                <div class="screen-header">
+                    <h2 id="cal-month-title"></h2>
+                    <div class="cal-nav">
+                        <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+                        <button type="button" id="cal-today">Today</button>
+                        <button type="button" id="cal-next" aria-label="Next month">›</button>
+                    </div>
+                </div>
+
+                <div id="cal-weekdays">
+                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                </div>
+                <div id="cal-grid"></div>
+
+                <div class="screen-header cal-day-header">
+                    <h3 id="cal-day-title"></h3>
+                    <button type="button" id="cal-add">+ Add</button>
+                </div>
+                <ul id="cal-events"></ul>
+                <p id="cal-empty" hidden>No events</p>
+            </div>
+
+            <!-- Screen 2: event editor -->
+            <div id="cal-editor" hidden>
+                <div class="screen-header">
+                    <h3>Event</h3>
+                    <button type="button" id="cal-d-done">Done</button>
+                </div>
+                <div class="rem-card">
+                    <input type="text" id="cal-d-title" placeholder="Title">
+                    <textarea id="cal-d-notes" placeholder="Notes" rows="3"></textarea>
+                </div>
+                <div class="rem-card">
+                    <label>Date <input type="date" id="cal-d-date"></label>
+                    <label>Starts <input type="time" id="cal-d-start"></label>
+                    <label>Ends <input type="time" id="cal-d-end"></label>
+                    <div id="cal-d-colors" class="swatches"></div>
+                </div>
+                <button type="button" id="cal-d-delete">Delete Event</button>
+            </div>
+        </section>
+
+        <section id="fitness" class="view" hidden>
+            <div class="screen-header">
+                <h2>Fitness</h2>
+                <div class="cal-nav">
+                    <button type="button" id="fit-prev" aria-label="Previous day">‹</button>
+                    <button type="button" id="fit-today">Today</button>
+                    <button type="button" id="fit-next" aria-label="Next day">›</button>
+                </div>
+            </div>
+            <p id="fit-date"></p>
+
+            <div class="fit-card">
+                <svg id="fit-rings" viewBox="0 0 120 120" width="130" height="130"></svg>
+                <ul id="fit-legend"></ul>
+            </div>
+
+            <h3 class="rem-heading">Food</h3>
+            <ul id="fit-food-list" class="fit-list"></ul>
+            <form id="fit-food-form" class="fit-form">
+                <select id="fit-food-meal">
+                    <option>Breakfast</option>
+                    <option>Lunch</option>
+                    <option>Dinner</option>
+                    <option>Snack</option>
+                </select>
+                <input type="text" id="fit-food-name" placeholder="Food" required>
+                <input type="number" id="fit-food-kcal" placeholder="kcal" min="0" required>
+                <button type="submit">Add</button>
+            </form>
+
+            <h3 class="rem-heading">Workouts</h3>
+            <ul id="fit-workout-list" class="fit-list"></ul>
+            <form id="fit-workout-form" class="fit-form">
+                <input type="text" id="fit-workout-type" placeholder="Workout (e.g. Run)" required>
+                <input type="number" id="fit-workout-min" placeholder="min" min="1" required>
+                <input type="number" id="fit-workout-kcal" placeholder="kcal burned" min="0" required>
+                <button type="submit">Add</button>
+            </form>
+
+            <details class="fit-goals">
+                <summary>Daily Goals</summary>
+                <label>Calories eaten (kcal) <input type="number" id="goal-eat" min="1"></label>
+                <label>Move (kcal burned) <input type="number" id="goal-move" min="1"></label>
+                <label>Exercise (minutes) <input type="number" id="goal-exercise" min="1"></label>
+            </details>
+        </section>
     </main>
     <footer id="footer-message"></footer>
     <script src="js/app.js"></script>
     <script src="js/notes.js"></script>
+    <script src="js/reminders.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/fitness.js"></script>
+    
+    <script src="js/home.js"></script>
 </body>
 </body>
 </html>

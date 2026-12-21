@@ -11,6 +11,11 @@
     --border: color-mix(in srgb, var(--text) 15%, white);
 }
 
+/* makes the hidden attribute always win over display: flex/grid */
+[hidden] {
+    display: none !important;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -96,7 +101,7 @@ button:hover {
     margin-bottom: 0.75rem;
 }
 
-/* Notes: list screen */
+/*====================Notes====================*/
 #note-search {
     width: 100%;
     padding: 0.6rem 0.8rem;
@@ -161,4 +166,653 @@ button:hover {
     color: var(--text);
     font: inherit;
     line-height: 1.5;
+}
+
+/* ==================== Reminders ==================== */
+#reminders h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.rem-heading {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* overview: smart list tiles */
+#rem-smart-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.smart-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--card);
+    border-radius: 12px;
+    color: var(--text);
+    font-weight: 600;
+    text-align: left;
+}
+
+.tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tile-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.tile-count {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* overview: my lists */
+#rem-my-lists {
+    list-style: none;
+    background-color: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.list-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.list-row:last-child {
+    border-bottom: none;
+}
+
+.list-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.row-name {
+    flex: 1;
+}
+
+.row-count {
+    color: var(--text-secondary);
+}
+
+/* list screen */
+#reminders-list {
+    list-style: none;
+}
+
+.reminder-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.reminder-check {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 2px solid var(--button);
+    border-radius: 50%;
+    background: none;
+}
+
+.add-circle {
+    border-color: var(--border);
+}
+
+.reminder-text {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.reminder-title {
+    display: block;
+}
+
+.reminder-text small {
+    display: block;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reminder-text small.overdue {
+    color: var(--button);
+}
+
+.reminder-row.done .reminder-title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.flag-mark {
+    color: #E0C98F;
+    font-size: 1.1rem;
+}
+
+#rem-add-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+}
+
+#rem-add-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--text);
+    font: inherit;
+}
+
+/* details screen */
+.rem-card {
+    background-color: var(--card);
+    border-radius: 12px;
+    padding: 0.25rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.rem-card input[type="text"],
+.rem-card textarea {
+    width: 100%;
+    padding: 0.7rem 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    resize: none;
+}
+
+.rem-card textarea {
+    border-top: 1px solid var(--border);
+}
+
+.rem-card label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.rem-card label:last-child {
+    border-bottom: none;
+}
+
+.rem-card label input,
+.rem-card label select {
+    border: none;
+    background: none;
+    color: var(--text);
+    font: inherit;
+}
+
+#rem-d-delete {
+    color: #C0566B; /* red for a destructive action, like iOS */
+}
+
+/* priority, subtasks, weekly board */
+#rem-open-week {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--card);
+    border-radius: 12px;
+    color: var(--text);
+    font-weight: 600;
+    text-align: left;
+}
+
+.priority-mark {
+    color: var(--button);
+    font-weight: 700;
+    margin-right: 0.35rem;
+}
+
+/* sub-tasks (in the details screen) */
+#rem-d-subtasks {
+    list-style: none;
+}
+
+.subtask-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.subtask-row .reminder-check {
+    width: 20px;
+    height: 20px;
+}
+
+.subtask-row .sub-title {
+    flex: 1;
+}
+
+.subtask-row.done .sub-title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* weekly board */
+#rem-week-screen h2 {
+    font-size: 1.4rem;
+    margin: 0.5rem 0 1rem;
+}
+
+#week-board {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+}
+
+.week-col {
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 260px;
+    padding: 0.6rem;
+    background-color: var(--card);
+    border-radius: 12px;
+}
+
+.week-col.today {
+    outline: 2px solid var(--pink);
+}
+
+.week-col.drag-over {
+    background-color: var(--pink);
+}
+
+.week-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.week-head small {
+    color: var(--text-secondary);
+}
+
+.week-cards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.week-card {
+    padding: 0.4rem 0.5rem;
+    background-color: var(--bg);
+    border-left: 4px solid var(--button);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: grab;
+}
+
+.week-card small {
+    display: block;
+    color: var(--text-secondary);
+}
+
+.week-col input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+/* ==================== Calendar ==================== */
+#calendar h2 {
+    font-size: 1.6rem;
+}
+
+.cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.cal-nav button {
+    font-size: 1.2rem;
+}
+
+#cal-weekdays,
+#cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+#cal-weekdays span {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 0.4rem 0;
+}
+
+#cal-grid {
+    gap: 2px;
+    margin-bottom: 1rem;
+}
+
+.cal-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 54px;
+    padding: 0.4rem 0;
+    border-radius: 12px;
+    color: var(--text);
+}
+
+.cal-day .num {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+}
+
+.cal-day.today .num {
+    background-color: var(--button);
+    color: #fff;
+}
+
+.cal-day.selected {
+    background-color: var(--pink);
+}
+
+.cal-dots {
+    display: flex;
+    gap: 3px;
+    height: 6px;
+}
+
+.cal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.cal-day-header {
+    margin-top: 1rem;
+}
+
+#cal-events {
+    list-style: none;
+    background-color: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.event-row {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.event-row:last-child {
+    border-bottom: none;
+}
+
+.event-bar {
+    width: 4px;
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+.event-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.event-info small {
+    display: block;
+    color: var(--text-secondary);
+}
+
+#cal-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+}
+
+.swatches {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.7rem 0;
+}
+
+.swatch {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+}
+
+.swatch.active {
+    border-color: var(--text);
+}
+
+#cal-d-delete {
+    color: #C0566B; /* red for a destructive action, like iOS */
+}
+
+
+
+
+
+/* ==================== Home ==================== */
+.home-card {
+    background-color: var(--card);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-top: 1.25rem;
+}
+
+.home-card .screen-header {
+    margin-bottom: 0.5rem;
+}
+
+#home-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+
+.home-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0.4rem 0;
+    border-radius: 12px;
+    color: var(--text);
+}
+
+.home-day-name {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.home-day .num {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+}
+
+.home-day.today .num {
+    background-color: var(--button);
+    color: #fff;
+}
+
+/* ==================== Fitness ==================== */
+#fitness h2 {
+    font-size: 1.6rem;
+}
+
+#fit-date {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.fit-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    background-color: var(--card);
+    border-radius: 12px;
+}
+
+#fit-rings {
+    flex-shrink: 0;
+}
+
+#fit-legend {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+#fit-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fit-list {
+    list-style: none;
+    background-color: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.fit-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.fit-row:last-child {
+    border-bottom: none;
+}
+
+.fit-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.fit-name small {
+    display: block;
+    color: var(--text-secondary);
+}
+
+.fit-value {
+    color: var(--text-secondary);
+}
+
+.fit-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.fit-form input,
+.fit-form select {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+.fit-form input[type="text"] {
+    flex: 1;
+    min-width: 140px;
+}
+
+.fit-form input[type="number"] {
+    width: 100px;
+}
+
+.fit-goals {
+    background-color: var(--card);
+    border-radius: 12px;
+    padding: 0.25rem 1rem;
+    margin: 1rem 0;
+}
+
+.fit-goals summary {
+    padding: 0.6rem 0;
+    cursor: pointer;
+    color: var(--button);
+}
+
+.fit-goals label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.fit-goals input {
+    width: 90px;
+    border: none;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: right;
 }

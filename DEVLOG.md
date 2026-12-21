@@ -1,27 +1,3 @@
-DECEMBER 20
-
-Project: Personal Productivity Hub (GitHub repo: personal-hub)
-Goal: full-stack personal hub with notes, reminders, tasks/planner,
-calendar, fitness/calorie tracker, and an academic reviewer
-(NotebookLM-style). I may add more features later, so it should be
-easy to extend (each feature is a module: DB table + API routes + UI page).
-
-Me: beginner. I want to write the code myself, with you guiding me
-step by step (explanations, hints, code reviews, not full solutions).
-
-Stack plan: HTML/CSS/vanilla JS frontend, then Node + Express + SQLite
-backend (Python/Flask is an alternative I may consider before Phase 2).
-
-Done:
-- Tools installed, repo created and cloned
-- client/index.html: header, nav (Home, Notes, Reminders, Tasks,
-  Calendar, Fitness, Reviewer), main, footer
-- client/js/app.js: updateFooter() shows a time-based greeting + date
-
-Next: Step 3, CSS for nav bar and layout (style.css is empty).
-Then: Notes module with localStorage, then the Express backend.
-
-////////////////////////////////////////////////////////////
 PALETTE COLORS:
 
 :root {
@@ -44,3 +20,8 @@ PALETTE COLORS:
   --border: #EEE8F0;
   --card-bg: #FFFFFF;
 }
+
+========================================================
+= for the fitness, I want it to have 2 main sections. (1) workout tracker, like how the 'strava' app functions. (2) calorie tracker, like how the app 'lose it!' functions. keep the aesthetic same as the other features (apple productivity apps aesthetic)
+
+
