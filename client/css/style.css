@@ -685,134 +685,210 @@ button:hover {
 
 /* ==================== Fitness ==================== */
 #fitness h2 {
-    font-size: 1.6rem;
-}
-
-#fit-date {
-    color: var(--text-secondary);
+    font-size: 2rem;
     margin-bottom: 1rem;
 }
 
-.fit-card {
+/* segmented tab control (iOS style) */
+.segmented {
     display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1rem;
+    padding: 3px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--text) 8%, white);
+}
+
+.segmented button {
+    flex: 1;
+    padding: 0.45rem;
+    border-radius: 8px;
+    color: var(--text);
+}
+
+.segmented button.active {
+    background-color: var(--card);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.fit-soon {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 2rem;
+}
+
+/* workouts: week summary */
+.wk-card {
     background-color: var(--card);
     border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
 }
 
-#fit-rings {
-    flex-shrink: 0;
+.wk-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
 }
 
-#fit-legend {
+#wk-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.wk-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.wk-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.wk-stat small {
+    color: var(--text-secondary);
+}
+
+#wk-chart {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.wk-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.wk-bar-track {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.wk-bar {
+    width: 100%;
+    background-color: var(--pink);
+    border-radius: 6px 6px 0 0;
+}
+
+.wk-bar-col.today .wk-bar {
+    background-color: var(--button);
+}
+
+.wk-bar-col small {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.wk-primary {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--button);
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* workouts: feed */
+#wk-feed {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.95rem;
+    gap: 0.75rem;
 }
 
-#fit-legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.fit-list {
-    list-style: none;
+.wk-activity {
     background-color: var(--card);
     border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 0.5rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
 }
 
-.fit-row {
+.wk-activity-head {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid var(--border);
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
 }
 
-.fit-row:last-child {
-    border-bottom: none;
-}
-
-.fit-name {
-    flex: 1;
-    min-width: 0;
-}
-
-.fit-name small {
+.wk-activity-head small {
     display: block;
     color: var(--text-secondary);
 }
 
-.fit-value {
-    color: var(--text-secondary);
+.wk-badge {
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
 }
 
-.fit-form {
+.wk-activity-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 1.25rem;
 }
 
-.fit-form input,
-.fit-form select {
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background-color: var(--card);
-    color: var(--text);
-    font: inherit;
+.wk-notes {
+    margin-top: 0.7rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    white-space: pre-wrap;
 }
 
-.fit-form input[type="text"] {
-    flex: 1;
-    min-width: 140px;
+#wk-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 1.5rem;
 }
 
-.fit-form input[type="number"] {
-    width: 100px;
+/* workouts: record / edit form */
+.wk-timer {
+    text-align: center;
+    padding: 1rem;
 }
 
-.fit-goals {
-    background-color: var(--card);
-    border-radius: 12px;
-    padding: 0.25rem 1rem;
-    margin: 1rem 0;
+#wk-timer-display {
+    font-size: 2.4rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
-.fit-goals summary {
-    padding: 0.6rem 0;
-    cursor: pointer;
-    color: var(--button);
-}
-
-.fit-goals label {
+.wk-timer-buttons {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 0;
-    border-top: 1px solid var(--border);
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
 }
 
-.fit-goals input {
-    width: 90px;
-    border: none;
-    background: none;
-    color: var(--text);
-    font: inherit;
+#wk-title {
+    border-bottom: 1px solid var(--border);
+}
+
+.wk-duration {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.wk-duration input {
+    width: 3rem;
     text-align: right;
+}
+
+#wk-dist,
+#wk-kcal {
+    width: 6rem;
+    text-align: right;
+}
+
+#wk-delete {
+    color: #C0566B; /* red for a destructive action, like iOS */
 }

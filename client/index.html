@@ -175,50 +175,71 @@
         </section>
 
         <section id="fitness" class="view" hidden>
-            <div class="screen-header">
+            <div id="fit-top">
                 <h2>Fitness</h2>
-                <div class="cal-nav">
-                    <button type="button" id="fit-prev" aria-label="Previous day">‹</button>
-                    <button type="button" id="fit-today">Today</button>
-                    <button type="button" id="fit-next" aria-label="Next day">›</button>
+                <div class="segmented" id="fit-tabs">
+                    <button type="button" data-tab="workouts" class="active">Workouts</button>
+                    <button type="button" data-tab="calories">Calories</button>
                 </div>
             </div>
-            <p id="fit-date"></p>
 
-            <div class="fit-card">
-                <svg id="fit-rings" viewBox="0 0 120 120" width="130" height="130"></svg>
-                <ul id="fit-legend"></ul>
+            <!-- Tab 1: Workouts -->
+            <div id="fit-workouts">
+                <!-- Screen 1: week summary + feed -->
+                <div id="wk-main">
+                    <div class="wk-card">
+                        <h3>This Week</h3>
+                        <div id="wk-stats"></div>
+                        <div id="wk-chart"></div>
+                    </div>
+
+                    <button type="button" id="wk-record" class="wk-primary">+ Record Activity</button>
+
+                    <h3 class="rem-heading">Activities</h3>
+                    <ul id="wk-feed"></ul>
+                    <p id="wk-empty" hidden>No activities yet. Tap Record Activity to log your first one.</p>
+                </div>
+
+                <!-- Screen 2: record / edit -->
+                <div id="wk-form-screen" hidden>
+                    <div class="screen-header">
+                        <button type="button" id="wk-cancel">Cancel</button>
+                        <h3 id="wk-form-title">New Activity</h3>
+                        <button type="button" id="wk-save">Save</button>
+                    </div>
+
+                    <div class="rem-card wk-timer" id="wk-timer-card">
+                        <div id="wk-timer-display">00:00:00</div>
+                        <div class="wk-timer-buttons">
+                            <button type="button" id="wk-timer-toggle">Start</button>
+                            <button type="button" id="wk-timer-reset">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="rem-card">
+                        <input type="text" id="wk-title" placeholder="Title (optional)">
+                        <label>Type <select id="wk-type"></select></label>
+                        <label>Date <input type="date" id="wk-date"></label>
+                        <label>Duration
+                            <span class="wk-duration">
+                                <input type="number" id="wk-h" min="0" placeholder="h"> :
+                                <input type="number" id="wk-m" min="0" max="59" placeholder="m"> :
+                                <input type="number" id="wk-s" min="0" max="59" placeholder="s">
+                            </span>
+                        </label>
+                        <label>Distance (km) <input type="number" id="wk-dist" min="0" step="0.01"></label>
+                        <label>Calories burned <input type="number" id="wk-kcal" min="0"></label>
+                        <textarea id="wk-notes" placeholder="Notes" rows="3"></textarea>
+                    </div>
+
+                    <button type="button" id="wk-delete" hidden>Delete Activity</button>
+                </div>
             </div>
 
-            <h3 class="rem-heading">Food</h3>
-            <ul id="fit-food-list" class="fit-list"></ul>
-            <form id="fit-food-form" class="fit-form">
-                <select id="fit-food-meal">
-                    <option>Breakfast</option>
-                    <option>Lunch</option>
-                    <option>Dinner</option>
-                    <option>Snack</option>
-                </select>
-                <input type="text" id="fit-food-name" placeholder="Food" required>
-                <input type="number" id="fit-food-kcal" placeholder="kcal" min="0" required>
-                <button type="submit">Add</button>
-            </form>
-
-            <h3 class="rem-heading">Workouts</h3>
-            <ul id="fit-workout-list" class="fit-list"></ul>
-            <form id="fit-workout-form" class="fit-form">
-                <input type="text" id="fit-workout-type" placeholder="Workout (e.g. Run)" required>
-                <input type="number" id="fit-workout-min" placeholder="min" min="1" required>
-                <input type="number" id="fit-workout-kcal" placeholder="kcal burned" min="0" required>
-                <button type="submit">Add</button>
-            </form>
-
-            <details class="fit-goals">
-                <summary>Daily Goals</summary>
-                <label>Calories eaten (kcal) <input type="number" id="goal-eat" min="1"></label>
-                <label>Move (kcal burned) <input type="number" id="goal-move" min="1"></label>
-                <label>Exercise (minutes) <input type="number" id="goal-exercise" min="1"></label>
-            </details>
+            <!-- Tab 2: Calories (built in the next step) -->
+            <div id="fit-calories" hidden>
+                <p class="fit-soon">Calorie tracker coming next.</p>
+            </div>
         </section>
     </main>
     <footer id="footer-message"></footer>
@@ -227,7 +248,9 @@
     <script src="js/reminders.js"></script>
     <script src="js/calendar.js"></script>
     <script src="js/fitness.js"></script>
-    
+    <script src="js/fitness/workouts.js"></script>
+    <script src="js/fitness/calories.js"></script>
+
     <script src="js/home.js"></script>
 </body>
 </body>

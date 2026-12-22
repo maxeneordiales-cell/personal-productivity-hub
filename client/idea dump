@@ -1,13 +1,23 @@
 !!!!!TO DO!!!!!
-= [conversation starter for next claude session] for the fitness, I want it to have 2 main sections. (1) workout tracker, like how the 'strava' app functions. (2) calorie tracker, like how the app 'lose it!' functions. keep the aesthetic same as the other features (apple productivity apps aesthetic)
+{DONE} = for the fitness, I want it to have 2 main sections. (1) workout tracker, like how the 'strava' app functions. (2) calorie tracker, like how the app 'lose it!' functions. keep the aesthetic same as the other features (apple productivity apps aesthetic)
+
+= [FITNESS FEATURES]
+    = calories will be the default tab in fitness
+    = sync apple data to website for seamless steps data integration (move) data
+    = maximinaAI to serve as calorie calculator for calorie deficit/surplus goals
+        = Perform full process: Personal Information → BMI → BMR → TDEE → Calorie Goal → Macronutrients
+    = maximinaAI to provide food data like calories, macros, etc. per serving when logging food.
+    = maximinAI to provide data for logged workouts like calories burned per set/reps
+    = Daily goals shows net calories (Net Calorie Balance = Total Calories Consumed - Total Calories Burned)
+    = Calories will be the default tab in fitness, where the daily goals is also located
 
 = update icons for each features instead of words only
 
-= [FITNESS FEATURE]
-    = sync apple data to website for seamless steps data integration (move) data
-    = maximinaAI to help in calorie calculator for calorie deficit/surplus goals
+= Data across all features must sync
 
-    = maximinaAI to provide food data (calories, macros, etc.) per serving when logging food.
+= data summary across all features in home must be widget-esque. I want it to me more "visually engaging" 
+
+
 
 
 
